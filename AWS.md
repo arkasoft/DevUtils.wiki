@@ -1,0 +1,17 @@
+# How Load Balance Tomcat / Tomee with AWS ELB
+
+The following setup was used with two Tomee instances behind an AWS ELB that terminated the SSL connection at the ELB and communicated to the Tomee instances on port 80.  
+
+```
+        <Connector
+                port="80"
+                protocol="HTTP/1.1"
+                proxyPort="443"
+                scheme="https"
+                secure="true"
+                proxyName="stage.momentz.net"
+                connectionTimeout="20000"
+                URIEncoding="UTF-8"
+                redirectPort="8443"
+        />
+```
