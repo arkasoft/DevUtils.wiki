@@ -12,6 +12,9 @@ To configure default profile
 $ aws configure
 ```
 
+List of regions strings can be found here:
+
+http://docs.aws.amazon.com/general/latest/gr/rande.html#awsconfig_region
 
 # How Load Balance Tomcat / Tomee with AWS ELB
 
