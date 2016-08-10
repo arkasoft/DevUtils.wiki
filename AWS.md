@@ -1,3 +1,18 @@
+# How to configure AWS CLI
+
+To configure a specific user profile
+
+```
+$ aws configure --profile user2
+```
+
+To configure default profile
+
+```
+$ aws configure
+```
+
+
 # How Load Balance Tomcat / Tomee with AWS ELB
 
 The following setup was used with two Tomee instances behind an AWS ELB that terminated the SSL connection at the ELB and communicated to the Tomee instances on port 80.  
