@@ -1,3 +1,12 @@
+# Configure the sshd server not to disconnect so fast
+
+Edit the `/etc/ssh/sshd_config` file and typically uncomment the following to values:
+
+```
+ClientAliveInterval 30
+ClientAliveCountMax 100
+```
+
 # Setup `scp` to copy from one remote server to another remote server
 
 For `scp` todo this without you having to setup the keys and ports etc. on the remote server and perform the remote server to server copy modify you `~/.ssh/config` file to have entries such the ones shown below for each server:
