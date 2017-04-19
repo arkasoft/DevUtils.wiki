@@ -55,3 +55,54 @@ FLUSH PRIVILEGES;
 ```SQL
 SELECT table_schema, Round(Sum(data_length + index_length) / 1024 / 1024, 1) "DB Size in MB" FROM   information_schema.tables GROUP  BY table_schema;
 ```
+# How to measure the size of tables
+```SQL
+SELECT
+    table_name AS TableName, 
+    round (((data_length + index_length) / 1024 / 1024), 2) SizeMB
+FROM 
+    information_schema.TABLES 
+WHERE 
+    table_schema = "YOUR_DATABASE_NAME_GOES_HERE" 
+order by 
+    SizeMB Desc
+```
+
+# List Running jobs with their query
+```SQL
+SELECT * FROM INFORMATION_SCHEMA.PROCESSLIST;  
+```
+
+# List Tables without a primary key in a database
+```SQL
+select 
+    t.table_schema,t.table_name,engine 
+from 
+    information_schema.tables t 
+    inner join information_schema .columns c  
+        on t.table_schema=c.table_schema and t.table_name=c.table_name 
+where 
+        t.table_schema="YOUR_DATABASE_NAME_GOES_HERE"
+group by 
+    t.table_schema,t.table_name   
+having 
+    sum(if(column_key in ('PRI','UNI'), 1,0)) =0;
+```
+
+# Slow Query log statements
+## Enabling the MySQL slow query log
+
+```SQL
+SET GLOBAL slow_query_log = 'ON';
+```
+
+## Change long running query interval
+
+```SQL
+SET GLOBAL long_query_time = X;
+```
+
+## Set the Global Query log file path
+```SQL
+SET GLOBAL slow_query_log_file = '/path/filename';
+```
