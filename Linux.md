@@ -34,3 +34,11 @@ The `-3` option instructs `scp` to route traffic through the machine on which th
 The best outline I have found is this one:
 
 https://gist.github.com/rtfpessoa/17752cbf7156bdf32c59
+
+# How to “List Disk” in Linux
+Any of these commands will work:
+```lsblk
+   fdisk -l 
+   parted -l
+```
+The ```lsblk``` command has a ```-f``` option, which is very useful:
