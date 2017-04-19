@@ -50,11 +50,17 @@ grant all on testdb.* to 'someuser' identified by 'password';
 FLUSH PRIVILEGES;
 ```
 
-
 # How to get the size of a database
 ```SQL
-SELECT table_schema, Round(Sum(data_length + index_length) / 1024 / 1024, 1) "DB Size in MB" FROM   information_schema.tables GROUP  BY table_schema;
+SELECT 
+     table_schema, 
+     Round(Sum(data_length + index_length) / 1024 / 1024, 1) "DB Size in MB" 
+FROM   
+     information_schema.tables 
+GROUP BY 
+     table_schema;
 ```
+
 # How to measure the size of tables
 ```SQL
 SELECT
