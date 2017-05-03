@@ -42,7 +42,7 @@ mysql -u root -p
 7. Create a new user and database
 You will need to create a database and users etc.
 
-```
+```SQL
 create database testdb;
 create user 'someuser'@'localhost' identified by 'password';
 create user 'someuser'@'%' identified by 'password';
