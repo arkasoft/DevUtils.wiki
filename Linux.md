@@ -78,5 +78,10 @@ You can set the hostname with:
 and check the values:
 
 ```hostnamectl status```
+## YUM & RPM related
+### How list the files installed by YUM or RPM
 
+The following command shows how to list the associated files for the installed ```jenkins``` package.
+
+```repoquery -l jenkins```
 ## Additional changes for AWS
