@@ -35,10 +35,48 @@ The best outline I have found is this one:
 
 https://gist.github.com/rtfpessoa/17752cbf7156bdf32c59
 
-# How to “List Disk” in Linux
+# How to List Disks in Linux
 Any of these commands will work:
 ```lsblk
    fdisk -l 
    parted -l
 ```
 The ```lsblk``` command has a ```-f``` option, which is very useful:
+
+# How to configure an LVM volume with EXT4
+Here as an outline:
+
+https://access.redhat.com/documentation/en-US/Red_Hat_Enterprise_Linux/7/html/High_Availability_Add-On_Administration/s1-LVMsetupnfs-HAAA.html
+
+http://ask.xmodulo.com/mount-lvm-partition-linux.html
+
+# How to set HostName in Linux
+On CentOS 7 you can just type:
+
+```hostnamectl```
+
+which will then have an output like:
+
+```
+[root@p1 mnt]# hostnamectl
+   Static hostname: p1.eccshield.com
+         Icon name: computer-vm
+           Chassis: vm
+        Machine ID: f32e0af35637b5dfcbedcb0a1de8dca1
+           Boot ID: c979b89f49d9492cab5392d9dcfd8c0e
+    Virtualization: xen
+  Operating System: CentOS Linux 7 (Core)
+       CPE OS Name: cpe:/o:centos:centos:7
+            Kernel: Linux 3.10.0-327.10.1.el7.x86_64
+      Architecture: x86-64
+```
+
+You can set the hostname with:
+
+```hostnamectl set-hostname "Your-Hostname"```
+
+and check the values:
+
+```hostnamectl status```
+
+## Additional changes for AWS
