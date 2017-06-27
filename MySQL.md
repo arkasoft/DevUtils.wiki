@@ -112,3 +112,13 @@ SET GLOBAL long_query_time = X;
 ```SQL
 SET GLOBAL slow_query_log_file = '/path/filename';
 ```
+## Print a union of all tables and their row count
+Remove the last union before the execution 
+```SQL
+SELECT Concat('SELECT "', table_name, 
+              '" AS table_name, COUNT(*) AS exact_row_count FROM `', 
+       table_schema, 
+              '`.`', table_name, '` UNION ') 
+FROM   information_schema.tables 
+WHERE  table_schema = 'rogers_eval'; 
+```
