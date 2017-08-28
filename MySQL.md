@@ -130,3 +130,9 @@ You use the `-d` option to get the structure or schema and `-R` to dump the rout
 ```SQL
 mysqldump -u root -d -R <DB-name-here> | sed -e 's/AUTO_INCREMENT=[[:digit:]]* //' > <sql-output-file.sql>
 ```
+
+If you need to remove the `DEFINER` then pipe the results through the following:
+
+```SHELL
+sed -E 's/DEFINER=`[^`]+`@`[^`]+`//g'
+```
