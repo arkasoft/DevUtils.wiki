@@ -122,3 +122,11 @@ SELECT Concat('SELECT "', table_name,
 FROM   information_schema.tables 
 WHERE  table_schema = 'rogers_eval'; 
 ```
+
+## Dump a database and get only the schema and Routines
+
+You use the `-d` option to get the structure or schema and `-R` to dump the routines.  This will add all the default values for `AUTO_INCREMENT` and to strip them out you can use `sed` as shown below.
+
+```SQL
+mysqldump -u root -d -R <DB-name-here> | sed -e 's/AUTO_INCREMENT=[[:digit:]]* //' > <sql-output-file.sql>
+```
