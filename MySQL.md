@@ -136,3 +136,32 @@ If you need to remove the `DEFINER` then pipe the results through the following:
 ```SHELL
 sed -E 's/DEFINER=`[^`]+`@`[^`]+`//g'
 ```
+
+##How do I rename a MySQL Database 
+You can only renmae INNODB databases.  The process is strictly not a rename of the database but moving of the tables from one Schema to the other.
+
+### Step 1:
+Check that none of your tables have a trigger.  If they do you will need to make sure you copy and then delete this as the method here will not move the tables with the triggers across.  It is easier to copy the code of these triggers and delete the, migrate your schema and recreate the triggers in the new schema.
+
+### Step 2:
+Run the following query **BUT** before you do that replace ***NEW_SCHEMA_NAME*** and ***OLD_SCHEMA_NAME*** with the correct values for your rename scenario.
+
+```SQL
+SELECT 
+	CONCAT('RENAME TABLE ',table_schema,'.', table_name, ' TO ','NEW_SCHEMA_NAME.', table_name,';') 
+FROM 
+	information_schema.TABLES 
+WHERE 
+	table_schema = 'OLD_SCHEMA_NAME';
+```
+
+Once you run this you will get an output that looks like this:
+
+```SQL
+RENAME TABLE old_schema_Name.cc_agent_metadata TO new_schema_Name.cc_agent_metadata;
+RENAME TABLE old_schema_Name.cc_call_custom_metadata TO new_schema_Name.cc_call_custom_metadata;
+...
+```
+### Step 3:
+Now run the output of the previous query to migrate your tables into the new schema.
+
