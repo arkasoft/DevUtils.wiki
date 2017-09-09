@@ -72,6 +72,10 @@ Match Group spoken
     ForceCommand internal-sftp
     AllowTcpForwarding no
 ```
+User permissions are preserved and there is no way to force the files and folders to have specific permissions other than those set by the user.  Passing the `-u 0002` option or `-m 775` simply seems to force the permissions to be set to those IF the user has tried to set them to something more than the value.  See this link for a better explanation:
+[https://superuser.com/questions/937003/setting-default-group-permissions-via-sftp/937735#937735]()
+
+Basically you have to set the permissions correctly as an end user when you create or upload folders and files.
 
 # Installing Oracle Java
 
