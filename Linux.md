@@ -29,6 +29,50 @@ scp -3 user1@remote1:/home/user1/file1.txt user2@remote2:/home/user2/file1.txt
 
 The `-3` option instructs `scp` to route traffic through the machine on which the command is issued, even though it is a 3rd party to the transfer. This way, authorization credentials must reside only on the issuing PC, the third party.
 
+# Configure SFTP
+
+SFTP can be setup by simply configuring users to use `/usr/libexec/openssh/sftp-server` as their shell.  These users should also ideally belong to the group that you want uploaded files to belong to.
+
+By default in the `/usr/libexec/openssh/sftp-server` file you will find the following line:
+
+```
+Subsystem sftp  /usr/libexec/openssh/sftp-server
+```
+
+If a new user is setup to have this as their shell then this user will be able to sftp to the machine and his commandset will be restricted to the FTP commands.
+
+Therefore, we can add a user as follows:
+
+```
+# groupadd sftpusers
+# useradd -g sftpusers -d /upload -s /usr/libexec/openssh/sftp-server kostakisb
+# passwd kostakisb
+```
+
+In `/etc/passwd` you should see something like this:
+
+```
+kostakisb:x:503:501::/upload/:/usr/libexec/openssh/sftp-server
+```
+
+With these settings the user should be able to login to the machine with sftp and upload and download files.  However, if the machine has been setup not to allow interactive password logins for ssh, like AWS EC2 machines, then you will need to enable this for users and make sure that empty passwords are not allows.
+
+You will need to make sure you have the following two lines in `/etc/ssh/sshd_config`:
+
+```
+PasswordAuthentication yes
+PermitEmptyPasswords no
+```
+
+This setup now allows the user to login and navigate outside his home folder i.e. `/upload`.  We would want to jail him into his home folder and for this we need to add the following lines to the `/etc/ssh/sshd_config`:
+
+```
+Match Group spoken
+    ChrootDirectory %h
+    ForceCommand internal-sftp
+    AllowTcpForwarding no
+```
+
 # Installing Oracle Java
 
 The best outline I have found is this one:
