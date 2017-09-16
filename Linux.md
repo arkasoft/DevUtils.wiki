@@ -1,3 +1,14 @@
+# Set hostname
+
+The following outlines in detail how to setup hostname for many distros.
+
+[http://www.ducea.com/2006/08/07/how-to-change-the-hostname-of-a-linux-system/](http://www.ducea.com/2006/08/07/how-to-change-the-hostname-of-a-linux-system/)
+
+In a nutshell for CentOS & Amazon Linux, there are two steps:
+
+- Set hostname as root on the commandline
+- Change the setting in `/etc/sysconfig/network`
+
 # Configure the sshd server not to disconnect so fast
 
 Edit the `/etc/ssh/sshd_config` file and typically uncomment the following to values:
