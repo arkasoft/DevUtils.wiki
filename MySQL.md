@@ -165,3 +165,8 @@ RENAME TABLE old_schema_Name.cc_call_custom_metadata TO new_schema_Name.cc_call_
 ### Step 3:
 Now run the output of the previous query to migrate your tables into the new schema.
 
+# List all active transactions
+```SQL
+SELECT now(),t.* FROM `information_schema`.`innodb_trx` t ORDER BY t.trx_started;
+```
+
